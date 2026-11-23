@@ -53,6 +53,7 @@ if ($path === '') {
             'GET /api/v1/lookup?char=X — 单字查询',
             'GET /api/v1/lookup?text=XYZ — 整串查询（逐字，≤64 字）',
             'GET /api/v1/character/{lfw_id} — 字头详情',
+            'GET /api/v1/tangut/{char|U+XXXX} — 反查（西夏文字符或码位 → 全字段详情）',
         ],
         'disclaimer' => DISCLAIMER_ZH, 'disclaimer_en' => DISCLAIMER_EN, 'license' => LICENSE_TEXT,
     ]);

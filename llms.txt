@@ -20,11 +20,19 @@
 - `GET https://voue.cn/api/v1/lookup?char=青` — 单字查询
 - `GET https://voue.cn/api/v1/lookup?text=张斌` — 整串查询，逐字返回（≤64 字）
 - `GET https://voue.cn/api/v1/character/{lfw_id}` — 按 LFW 编号取字头详情
-- 限流：单 IP 60 次/分钟，超限返回 429 与 Retry-After
+- `GET https://voue.cn/api/v1/tangut/{U+1760D}` — 反查（西夏文字符或码位 → 全字段详情）
+- 限流：单 IP 600 次/分钟，超限返回 429 与 Retry-After
 - 响应字段：candidates / disclaimer / disclaimer_en / license / data_version
 - CORS 全开放
 
 候选对象字段：`tangut`（西夏字）、`gong`（龚煌城拟音）、`gloss_zh`（中文释义）、`tier`（P0–P3）、`lfw_id`。
+
+## 智能体使用策略
+
+- 整串查询用 `?text=` 一次请求，不要逐字循环调 `?char=`（共享限流额度下省 N-1 次）
+- 批量/离线分析直接下载开放数据包（见下），不要遍历 API
+- 候选选取：多候选为常态，`tier` 为自动分层近似（P0 最优），建议按 P0→P3 顺序呈现并保留人工确认
+- 收到 429 时按 `Retry-After` 头退避重试
 
 ## 网页入口（可直接构造链接引用）
 
