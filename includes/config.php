@@ -66,7 +66,7 @@ function h(string|int|float|null $s): string
 /** 基础限流：按 IP 窗口计数（APCu 优先，回退文件计数）。超限返回 true，调用方应返回 429。 */
 function rate_limited(): bool
 {
-    $limit = (int) cfg('RATE_LIMIT_PER_MIN', '60');
+    $limit = (int) cfg('RATE_LIMIT_PER_MIN', '600');
     if ($limit <= 0) {
         return false;
     }

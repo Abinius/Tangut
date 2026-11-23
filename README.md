@@ -57,7 +57,7 @@ php-site/
 ```ini
 DATA_VERSION=2026.11.0
 SITE_URL=https://你的域名
-RATE_LIMIT_PER_MIN=60
+RATE_LIMIT_PER_MIN=600
 
 # 海报背景（默认池 | 分隔；节日池按目录自动收集 spring|dragon|midautumn；override=none|spring|dragon|midautumn 空=自动按农历）
 POSTER_BG=/assets/bg/bg1.webp|/assets/bg/bg2.webp|/assets/bg/bg3.webp|/assets/bg/bg4.webp|/assets/bg/bg5.webp|/assets/bg/bg6.webp|/assets/bg/bg7.webp|/assets/bg/bg8.webp|/assets/bg/bg9.webp|/assets/bg/bg10.webp|/assets/bg/bg11.webp|/assets/bg/bg12.webp|/assets/bg/bg13.webp|/assets/bg/bg14.webp|/assets/bg/bg15.webp|/assets/bg/bg16.webp|/assets/bg/bg17.webp|/assets/bg/bg18.webp|/assets/bg/bg19.webp|/assets/bg/bg20.webp|/assets/bg/bg21.webp|/assets/bg/bg22.webp|/assets/bg/bg23.webp|/assets/bg/bg24.webp|/assets/bg/bg25.webp|/assets/bg/bg26.webp
@@ -151,7 +151,7 @@ php -S 127.0.0.1:8080 router.php
 
 > ⚠️ **`router.php` 仅限本地测试。** `php -S` 会直接返回磁盘上存在的文件；`router.php` 已拦截 `.env` 返回 403，但生产环境仍必须用 Apache/Nginx + `.htaccess`（或上述 Nginx 配置）由服务器层拒绝 `.env` 访问，且禁止将 `php -S` 绑定到 `0.0.0.0` 对外服务。
 
-> **API 安全说明：** `Access-Control-Allow-Origin: *` 是公开只读 API（PRD A-06）的显式设计，允许任意源跨域只读查询；API 与全站响应已加 `X-Content-Type-Options: nosniff`、`X-Frame-Options: SAMEORIGIN`、`Referrer-Policy: strict-origin-when-cross-origin`，JSON 输出做 `JSON_HEX_*` 转义。限流默认 60 次/分/IP（`.env` 的 `RATE_LIMIT_PER_MIN`，设 `0` 关闭）。
+> **API 安全说明：** `Access-Control-Allow-Origin: *` 是公开只读 API（PRD A-06）的显式设计，允许任意源跨域只读查询；API 与全站响应已加 `X-Content-Type-Options: nosniff`、`X-Frame-Options: SAMEORIGIN`、`Referrer-Policy: strict-origin-when-cross-origin`，JSON 输出做 `JSON_HEX_*` 转义。限流默认 600 次/分/IP（`.env` 的 `RATE_LIMIT_PER_MIN`，设 `0` 关闭）。
 
 ## 与原静态站的区别
 

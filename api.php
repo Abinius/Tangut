@@ -34,7 +34,7 @@ if ($method !== 'GET') {
     api_json(['error' => 'method not allowed', 'data_version' => data_version()], 405);
 }
 
-// A-05：宽松限流（与网页查询同池，60 次/分/IP，超限 429）
+// A-05：宽松限流（与网页查询同池，600 次/分/IP，超限 429）
 if (rate_limited()) {
     header('Retry-After: 60');
     api_json(['error' => 'rate limited', 'retry_after' => 60, 'data_version' => data_version()], 429);
