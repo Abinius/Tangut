@@ -17,6 +17,7 @@ php-site/
 ├── x.php                 ← 汉字详情页（/x-青/）
 ├── c.php                 ← 字头详情页（/c-0257/，75 字段六组分区）
 ├── about.php             ← 关于页（/about）
+├── mcp.php               ← 智能体接入页（/mcp，MCP 三工具配置）
 ├── api.php               ← REST API 只读 JSON（/api/v1/*）
 ├── sitemap.php           ← 动态 sitemap（/sitemap.xml）
 ├── router.php            ← PHP 内置服务器路由（本地测试用）
@@ -187,6 +188,7 @@ php -S 127.0.0.1:8080 router.php
 # 查询：http://127.0.0.1:8080/?q=青
 # 详情：http://127.0.0.1:8080/x-青/
 # 关于：http://127.0.0.1:8080/about
+# 智能体接入：http://127.0.0.1:8080/mcp
 # sitemap：http://127.0.0.1:8080/sitemap.xml
 # Agent API：http://127.0.0.1:8080/api/v1/lookup?char=青
 # 开放数据包：http://127.0.0.1:8080/data/tangutlab_data_2026.11.0.json
@@ -201,7 +203,7 @@ php -S 127.0.0.1:8080 router.php
 | 项 | 静态站（HTML） | PHP 站（本包） |
 |---|---|---|
 | 配置 | 构建时烘焙进 HTML，改配置需重新构建 | `.env` 实时读取，改完刷新即生效 |
-| 页面 | 3424 个预生成 HTML | 14 个 PHP 模板动态生成（查询/详情/检字/文献） |
+| 页面 | 3424 个预生成 HTML | 15 个 PHP 模板动态生成（查询/详情/检字/文献/智能体） |
 | 检字 | 无 | 部首/笔画/声韵/四角/仓颉/IDS 六体系 |
 | 查询 | 浏览器加载分片 JS 本地查找 | 服务端 PHP 查分片渲染 |
 | 部署 | 任意静态服务器 | 需 PHP 7.4+ |
