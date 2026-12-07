@@ -29,21 +29,21 @@ page_start('智能体接入 · ' . SITE_NAME, '把西夏文查询能力交给你
 
   <section>
     <div class="seclabel"><span>03 配置</span><span class="rule"></span></div>
-    <p class="status">接入端点开放中——当前可用的是站内 REST API <code>GET /api/v1/lookup?char=青</code>（见 <a href="/llms.txt">llms.txt</a>）。</p>
+    <p class="status">HTTP 端点已开放——<code>https://tangutlab-api.tangutlab-api.workers.dev/mcp</code> 可直接接入你的智能体。</p>
 
-    <h3 class="focus-h">stdio（数据内嵌）</h3>
-    <pre class="code">npx tangutlab-mcp</pre>
-
-    <h3 class="focus-h">Claude Code 配置</h3>
-    <pre class="code" id="cfg-stdio">{
+    <h3 class="focus-h">Claude Code 配置（HTTP，推荐）</h3>
+    <pre class="code" id="cfg-http">{
   "mcpServers": {
-    "tangutlab": { "command": "npx", "args": ["tangutlab-mcp"] }
+    "tangutlab": { "type": "http", "url": "https://tangutlab-api.tangutlab-api.workers.dev/mcp" }
   }
 }</pre>
-    <div class="row-actions"><button class="btn pill" type="button" data-copy="cfg-stdio">复制配置</button></div>
+    <div class="row-actions"><button class="btn pill" type="button" data-copy="cfg-http">复制配置</button></div>
 
     <h3 class="focus-h">托管 HTTP 端点</h3>
-    <pre class="code">POST https://tangutlab-api.&lt;account&gt;.workers.dev/mcp</pre>
+    <pre class="code">POST https://tangutlab-api.tangutlab-api.workers.dev/mcp</pre>
+
+    <h3 class="focus-h">stdio（npm 发布中，暂不可用）</h3>
+    <pre class="code">npx tangutlab-mcp</pre>
   </section>
 
   <section>
