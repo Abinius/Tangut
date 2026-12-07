@@ -41,7 +41,18 @@ if (rate_limited()) {
 }
 
 $dv = data_version();
-$path = trim((string) ($_GET['path'] ?? ''), '/');
+// A-08：path 取参自愈——优先从原始 REQUEST_URI 提取并单次 rawurldecode。
+// 生产 nginx 常把已解码的 $uri 拼进 query，PHP $_GET 再把字面 "+" 当空格，
+// 导致 /api/v1/tangut/U%2B17000 的 "+" 变成空格，进 find_detail 前已损坏。
+// 原始 REQUEST_URI 未解码，parse_url(PHP_URL_PATH) + 单次 rawurldecode 可完整还原 "+"；
+// find_detail 已归一化 U+XXXX / UXXXX / XXXX，故 U+17000 直达命中。
+$path = '';
+$req_path = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+if ($req_path !== '' && preg_match('#^/api/v1/?(.*)$#', rawurldecode($req_path), $m)) {
+    $path = trim($m[1], '/');
+} else {
+    $path = trim((string) ($_GET['path'] ?? ''), '/');
+}
 
 // 自描述（A-06）：/api/v1 或 /api/v1/
 if ($path === '') {
