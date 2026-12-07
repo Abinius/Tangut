@@ -109,9 +109,52 @@ server {
     location ~ ^/about/?$ {
         try_files $uri $uri/ /about.php;
     }
+    location ~ ^/mcp/?$ {
+        try_files $uri $uri/ /mcp.php;
+    }
     location = /sitemap.xml {
         try_files $uri $uri/ /sitemap.php;
     }
+
+    # /c-0257/ /c-u1760d/ → c.php（字头详情页）
+    location ~ ^/c-([^/]+)/?$ {
+        try_files $uri $uri/ /c.php?c=$1;
+    }
+    # REST API /api/v1/* → api.php
+    location ~ ^/api/v1/?(.*)$ {
+        try_files $uri $uri/ /api.php?path=$1;
+    }
+    # 长句逐字互译
+    location ~ ^/translate/?$ {
+        try_files $uri $uri/ /translate.php;
+    }
+    # 部首检字
+    location ~ ^/radical/([^/]+)/([^/]+)/?$ { try_files $uri $uri/ /radical.php?system=$1&r=$2; }
+    location ~ ^/radical/([^/]+)/?$ { try_files $uri $uri/ /radical.php?system=$1; }
+    location ~ ^/radical/?$ { try_files $uri $uri/ /radical.php; }
+    # 笔画检字
+    location ~ ^/stroke/([^/]+)/?$ { try_files $uri $uri/ /stroke.php?n=$1; }
+    location ~ ^/stroke/?$ { try_files $uri $uri/ /stroke.php; }
+    # 四角号码 / 仓颉 / IDS（通用 lookup.php）
+    location ~ ^/sijiao/([^/]+)/?$ { try_files $uri $uri/ /lookup.php?idx=sijiao&v=$1; }
+    location ~ ^/sijiao/?$ { try_files $uri $uri/ /lookup.php?idx=sijiao; }
+    location ~ ^/cangjie/([^/]+)/?$ { try_files $uri $uri/ /lookup.php?idx=cangjie&v=$1; }
+    location ~ ^/cangjie/?$ { try_files $uri $uri/ /lookup.php?idx=cangjie; }
+    location ~ ^/ids/([^/]+)/?$ { try_files $uri $uri/ /lookup.php?idx=ids&v=$1; }
+    location ~ ^/ids/?$ { try_files $uri $uri/ /lookup.php?idx=ids; }
+    # 声韵检字
+    location ~ ^/rhyme/([^/]+)/([^/]+)/?$ { try_files $uri $uri/ /rhyme.php?system=$1&v=$2; }
+    location ~ ^/rhyme/([^/]+)/?$ { try_files $uri $uri/ /rhyme.php?system=$1; }
+    location ~ ^/rhyme/?$ { try_files $uri $uri/ /rhyme.php; }
+    # 词组查询
+    location ~ ^/word/h-([^/]+)/?$ { try_files $uri $uri/ /word.php?h=$1; }
+    location ~ ^/word/?$ { try_files $uri $uri/ /word.php; }
+    # 文海文献
+    location ~ ^/wenhai/([^/]+)/?$ { try_files $uri $uri/ /wenhai.php?ref=$1; }
+    location ~ ^/wenhai/?$ { try_files $uri $uri/ /wenhai.php; }
+    # 同音文献
+    location ~ ^/tongyin/([^/]+)/?$ { try_files $uri $uri/ /tongyin.php?group=$1; }
+    location ~ ^/tongyin/?$ { try_files $uri $uri/ /tongyin.php; }
 
     # PHP
     location ~ \.php$ {

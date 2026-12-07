@@ -539,6 +539,7 @@
   .formula .f-row { padding: .2rem .5rem; text-align: center; }
   .formula .glyph { font-family: var(--tangut); font-size: 2.8rem; line-height: 1.1; display: inline-block; vertical-align: middle; background: none; border: none; border-radius: 0; width: auto; height: auto; }
   .formula .eq { font-size: 1.2rem; color: var(--ink-soft); vertical-align: middle; }
+  .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; line-height: 1.6; background: var(--paper); border: 1px solid var(--hairline); border-radius: .5rem; padding: .8rem 1rem; margin: .6rem 0; overflow-x: auto; white-space: pre; color: var(--ink-soft); }
 
 
 .breadcrumb {
@@ -831,19 +832,19 @@
   }
   /* 主操作 */
   .retrieve-cta-row { display: flex; justify-content: center; margin-top: 1.5rem; }
-  .retrieve-cta, .btn.share {
+  .retrieve-cta, .btn.share, .btn.pill {
     display: inline-flex; align-items: center; gap: 0.5rem;
     padding: 0.62rem 1.5rem; border-radius: 999px;
     font-family: var(--grotesk); font-size: 14px; font-weight: 600; line-height: 1;
     color: var(--accent-on); background: var(--acid); text-decoration: none;
     transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
   }
-  .retrieve-cta:hover, .btn.share:hover { background: var(--acid-deep); transform: translateY(-1px); }
-  .retrieve-cta:active, .btn.share:active { background: var(--violet); transform: none; }
-  .retrieve-cta:focus-visible, .btn.share:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(119, 52, 219, 0.3); }
+  .retrieve-cta:hover, .btn.share:hover, .btn.pill:hover { background: var(--acid-deep); transform: translateY(-1px); }
+  .retrieve-cta:active, .btn.share:active, .btn.pill:active { background: var(--violet); transform: none; }
+  .retrieve-cta:focus-visible, .btn.share:focus-visible, .btn.pill:focus-visible { outline: none; box-shadow: 0 0 0 4px rgba(119, 52, 219, 0.3); }
   .retrieve-cta .ic { width: 15px; height: 15px; color: currentColor; }
   /* 分享按钮复用「进入检字」主操作样式（上），此处仅做 button 专属重置，抵消 .btn 圆钮基类 */
-  .btn.share { width: auto; height: auto; border: none; cursor: pointer; }
+  .btn.share, .btn.pill { width: auto; height: auto; border: none; cursor: pointer; }
 
   @media (max-width: 620px) {
     .retrieve-card { padding: 1.25rem 1.1rem 1.2rem; }

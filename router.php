@@ -38,6 +38,12 @@ if (preg_match('#^/about/?$#', $uri)) {
     return true;
 }
 
+// /mcp → mcp.php（智能体接入）
+if (preg_match('#^/mcp/?$#', $uri)) {
+    require __DIR__ . '/mcp.php';
+    return true;
+}
+
 // /radical/ → radical.php（部首检字）
 if (preg_match('#^/radical/([^/]+)/([^/]+)/?$#', $uri, $m)) {
     $_GET['system'] = rawurldecode($m[1]);

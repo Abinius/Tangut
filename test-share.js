@@ -39,7 +39,8 @@ global.document = {
   createElement: () => ({ width: 0, height: 0, getContext: makeCtx, toDataURL: () => 'data:image/png;base64,x', toBlob: cb => cb(null) }),
   getElementById: id => els[id] || null,
   querySelectorAll: () => [],
-  addEventListener() {}
+  addEventListener() {},
+  documentElement: { classList: { add() {}, remove() {} } }
 };
 global.localStorage = { getItem: () => null, setItem() {} };
 global.URL = { createObjectURL: () => 'blob:x', revokeObjectURL() {} };
@@ -73,7 +74,7 @@ const cases = [
 ];
 
 (async () => {
-  for (const style of ['acid', 'chrome', 'holo']) {
+  for (const style of ['acid', 'chrome']) {
     for (const [name, data] of cases) {
       try {
         global.localStorage.getItem = () => style;

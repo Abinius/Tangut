@@ -43,6 +43,7 @@
 - `https://voue.cn/c-u1760d/` — Unicode 码位字头页（小写 u + 十六进制，不含加号）
 - `https://voue.cn/word/?q=blue` — 英文释义反查
 - 检字法索引：`/sijiao/` 四角号码 · `/radical/` 部首 · `/stroke/` 笔画 · `/cangjie/` 仓颉 · `/ids/` 字形结构 · `/rhyme/` 声韵 · `/wenhai/` 文海 · `/tongyin/` 同音组
+- `https://voue.cn/mcp` — 智能体接入（MCP：lookup_hanzi / get_tangut_character / export_name_seal，含配置）
 
 ## 开放数据包
 

@@ -16,4 +16,14 @@ echo '<url><loc>' . h($base . '/about') . '</loc></url>' . "\n";
 foreach ($hanzi as $ch) {
     echo '<url><loc>' . h($base . '/x-' . rawurlencode($ch) . '/') . '</loc></url>' . "\n";
 }
+// 字头详情页：by_codepoint 每唯一码位一条，天然去重；文件名 U… 走码位路由，否则走 LFW 路由
+$detailIdx = read_json(shard_dir() . '/detail_index.json') ?? [];
+foreach (($detailIdx['by_codepoint'] ?? []) as $cp => $fname) {
+    if (preg_match('/^U([0-9A-Fa-f]+)$/', (string) $fname, $m)) {
+        $loc = $base . '/c-u' . strtolower($m[1]) . '/';
+    } else {
+        $loc = $base . '/c-' . rawurlencode((string) $fname) . '/';
+    }
+    echo '<url><loc>' . h($loc) . '</loc></url>' . "\n";
+}
 echo '</urlset>' . "\n";
