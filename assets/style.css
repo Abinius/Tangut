@@ -609,6 +609,7 @@
   .phonetics-fold summary::before { content: '＋ '; color: var(--accent); }
   .phonetics-fold[open] summary::before { content: '－ '; }
   .phonetics-fold[open] summary { margin-bottom: 0.6rem; }
+  .phonetics-fold summary code { text-transform: none; letter-spacing: 0; }
 
   .chip a { color: inherit; text-decoration: none; }
   .chip a:hover { color: var(--accent-deep); text-decoration: underline; }

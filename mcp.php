@@ -29,18 +29,56 @@ page_start('智能体接入 · ' . SITE_NAME, '把西夏文查询能力交给你
 
   <section>
     <div class="seclabel"><span>03 配置</span><span class="rule"></span></div>
-    <p class="status">HTTP 端点已开放——<code>https://tangutlab-api.tangutlab-api.workers.dev/mcp</code> 可直接接入你的智能体。</p>
+    <p class="status">HTTP 端点已开放——<code>POST https://tangutlab-api.tangutlab-api.workers.dev/mcp</code>，以下智能体均可直接接入。</p>
 
-    <h3 class="focus-h">Claude Code 配置（HTTP，推荐）</h3>
-    <pre class="code" id="cfg-http">{
+    <details class="phonetics-fold" open>
+      <summary>Claude Code / Claude Desktop · 项目 <code>.mcp.json</code></summary>
+      <pre class="code" id="cfg-claude">{
   "mcpServers": {
     "tangutlab": { "type": "http", "url": "https://tangutlab-api.tangutlab-api.workers.dev/mcp" }
   }
 }</pre>
-    <div class="row-actions"><button class="btn pill" type="button" data-copy="cfg-http">复制配置</button></div>
+      <div class="row-actions"><button class="btn pill" type="button" data-copy="cfg-claude">复制配置</button></div>
+    </details>
 
-    <h3 class="focus-h">托管 HTTP 端点</h3>
-    <pre class="code">POST https://tangutlab-api.tangutlab-api.workers.dev/mcp</pre>
+    <details class="phonetics-fold">
+      <summary>Codex CLI · <code>~/.codex/config.toml</code></summary>
+      <pre class="code" id="cfg-codex">[mcp_servers.tangutlab]
+transport = "streamable_http"
+url = "https://tangutlab-api.tangutlab-api.workers.dev/mcp"</pre>
+      <div class="row-actions"><button class="btn pill" type="button" data-copy="cfg-codex">复制配置</button></div>
+    </details>
+
+    <details class="phonetics-fold">
+      <summary>OpenCode · 项目 <code>opencode.json</code></summary>
+      <pre class="code" id="cfg-opencode">{
+  "mcp": {
+    "servers": {
+      "tangutlab": { "type": "remote", "url": "https://tangutlab-api.tangutlab-api.workers.dev/mcp" }
+    }
+  }
+}</pre>
+      <div class="row-actions"><button class="btn pill" type="button" data-copy="cfg-opencode">复制配置</button></div>
+    </details>
+
+    <details class="phonetics-fold">
+      <summary>DeepSeek Harness · 挂载 <code>@deepseek-ai/dsh-mcp-client</code> 条目</summary>
+      <pre class="code" id="cfg-dsh">- id: mcp-tangutlab
+  name: '@deepseek-ai/dsh-mcp-client'
+  config:
+    serverName: tangutlab
+    transport: streamable-http
+    url: https://tangutlab-api.tangutlab-api.workers.dev/mcp</pre>
+      <div class="row-actions"><button class="btn pill" type="button" data-copy="cfg-dsh">复制配置</button></div>
+    </details>
+
+    <details class="phonetics-fold">
+      <summary>Hermes Agent · <code>~/.hermes/config.yaml</code></summary>
+      <pre class="code" id="cfg-hermes">mcp_servers:
+  tangutlab:
+    url: https://tangutlab-api.tangutlab-api.workers.dev/mcp</pre>
+      <div class="row-actions"><button class="btn pill" type="button" data-copy="cfg-hermes">复制配置</button></div>
+    </details>
 
     <h3 class="focus-h">stdio（npm 发布中，暂不可用）</h3>
     <pre class="code">npx tangutlab-mcp</pre>
