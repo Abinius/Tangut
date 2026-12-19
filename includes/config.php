@@ -136,7 +136,7 @@ define('GONGAN_URL', cfg('GONGAN_URL', 'https://beian.mps.gov.cn/'));
 define('ENV_DATA_VERSION', cfg('DATA_VERSION', ''));
 define('DISCLAIMER_ZH', cfg('DISCLAIMER_ZH', '西夏文与汉字非一一对应，多候选为常态；候选项据 tangutdata 中文释义反查 + 同音替代生成，tier 为自动分层近似。'));
 define('DISCLAIMER_EN', cfg('DISCLAIMER_EN', 'Tangut-Chinese correspondence is many-to-many; candidates by tangutdata gloss reverse-lookup + homophone substitution; tier auto-layered (approximate).'));
-define('LICENSE_TEXT', cfg('LICENSE_TEXT', '映射数据 tangutdata (MIT) 开放；释义版权归原出版社，引用须注明出处。'));
+define('LICENSE_TEXT', cfg('LICENSE_TEXT', '站点代码与自建数据：非商业使用免费，商业使用须书面授权（1083@88.com）；映射数据 tangutdata (MIT)；释义版权归原出版社，仅索引引用。'));
 define('OG_TITLE', cfg('OG_TITLE', SITE_TITLE));
 define('OG_DESCRIPTION', cfg('OG_DESCRIPTION', SITE_DESCRIPTION));
 define('ASSET_VER', cfg('ASSET_VER', '1'));
