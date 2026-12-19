@@ -1,7 +1,7 @@
 # Tangut Dictionary · 番汉合时掌中珠 · voue.cn
 
 [![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
-[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![License](https://img.shields.io/badge/license-Commercial%20%C2%B7%20NC--free-0a7f00)](LICENSE)
 [![Data](https://img.shields.io/badge/data-2026.11.0-7734db)](https://voue.cn/data/)
 [![Site](https://img.shields.io/badge/site-voue.cn-3498db)](https://voue.cn/)
 
@@ -213,3 +213,8 @@ php -S 127.0.0.1:8080 router.php
 - PHP **7.4+**（推荐 8.x）
 - 无需数据库
 - 数据/字体已随包附带（`index_shards/` `detail/` `fonts/`）
+
+## 许可与商业授权
+
+- 本仓库的**代码与自建数据**（整理、索引、字段、文案）采用「**非商业免费 · 商业授权**」双轨许可：非商业使用免费（须保留出处 https://voue.cn）；**商业使用须事先取得书面授权**。详见 [LICENSE](LICENSE) 与 [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)。授权联系：1083@88.com。
+- **第三方内容不因本许可改变**：映射数据来自 tangutdata（MIT）；字体为 Noto Serif Tangut（SIL OFL 1.1）；释义文字版权归原出版社，本站仅作索引引用。
