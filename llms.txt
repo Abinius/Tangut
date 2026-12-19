@@ -68,6 +68,7 @@
 
 ## 许可与引用
 
-- 映射数据：tangutdata（MIT）
+- 本站代码与自建数据：非商业使用免费，商业使用须获得书面授权（见 https://github.com/Abinius/Tangut/blob/main/LICENSE ，联系 1083@88.com）
+- 映射数据：tangutdata（MIT）——该部分仍适用 MIT 许可
 - 释义文字：版权归原出版社，本站仅作索引引用，引用须注明出处
 - 字体：Noto Serif Tangut（SIL OFL）
