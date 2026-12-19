@@ -1,0 +1,36 @@
+Tangut Dictionary · 番汉合时掌中珠 · voue.cn
+Copyright (c) 2026 Abin Cheung / voue.cn. All rights reserved.
+版权所有 © 2026 张斌 / voue.cn。保留所有权利。
+
+本仓库（代码、自建数据整理、索引、字段、文案、图片等）为专有作品。
+除下述明示授权外，保留所有权利。本仓库不再以 MIT 或任何开源许可发布。
+
+一、非商业使用（免费）
+个人学习、学术研究、教学、非营利公益项目，可在不收取任何费用的前提下，免费使用、复制、修改本仓库内容；
+须保留本版权声明与来源链接（https://voue.cn）。
+
+二、商业使用（需书面授权）
+任何以营利为目的或用于商业运营的使用——包括但不限于：商业网站/产品/服务、SaaS 与付费 API、
+商业出版与印刷品、商业商品（周边、文创、包装）、企业内部商业运营、再授权、转售——
+均须事先取得书面商业授权。授权申请：1083@88.com（主题注明「voue.cn 商业授权」）。
+
+三、第三方内容（不因本许可改变）
+- 映射数据：tangutdata（MIT）——该部分数据继续适用 MIT 许可。
+- 字体：Noto Serif Tangut 等（SIL Open Font License 1.1）——继续适用 OFL。
+- 释义文字：版权归原出版社/权利人，本站仅作索引引用，引用须注明出处；不得视为已获授权。
+- 古代文献原文（《番汉合时掌中珠》《文海》《同音》等）属公有领域。
+
+四、无担保
+本仓库内容按「现状」（AS IS）提供，不附带任何明示或默示担保；使用后果由使用者自行承担。
+
+五、终止
+违反本许可的，授权自动终止，须立即停止使用并删除全部副本。
+
+---
+
+English summary (for convenience only; the Chinese text prevails):
+This repository is proprietary. Non-commercial use (personal study, academic research,
+teaching, non-profit) is free with attribution to https://voue.cn. Any commercial use
+requires a prior written license — contact 1083@88.com. Third-party components keep their
+own terms: tangutdata data under MIT; Noto fonts under SIL OFL 1.1; dictionary glosses
+remain the property of their original publishers.
